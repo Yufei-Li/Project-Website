@@ -59,7 +59,7 @@ body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size
 /* PROBLEM SECTION */
 .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px;}
 .problem-card{padding:28px 24px;background:var(--white);border-radius:8px;border:1px solid var(--border);}
-.problem-card h3{font-size:.85rem;font-weight:600;margin-bottom:10px;color:var(--text);}
+.problem-card h3{font-size:.85rem;font-weight:600;margin-bottom:16px;color:var(--text);}
 .problem-card p{font-size:.82rem;color:var(--muted);line-height:1.75;}
 
 /* USER RESEARCH */
@@ -86,6 +86,21 @@ body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size
 .stat-box{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:28px 24px;}
 .stat-num{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:6px;}
 .stat-desc{font-size:.78rem;color:var(--muted);line-height:1.6;}
+
+/* AT A GLANCE — headline metrics (distinct from the Key Insights stats band) */
+.glance{margin-top:8px;}
+.glance-sub{font-size:.82rem;color:var(--muted);line-height:1.6;max-width:640px;margin-bottom:32px;}
+.glance-metrics{display:flex;gap:0;flex-wrap:wrap;}
+.glance-metric{flex:1 1 240px;padding:4px 40px;border-left:2px solid var(--tan);}
+.glance-metric:first-child{padding-left:0;border-left:none;}
+.glance-num{font-family:var(--serif);font-size:3.6rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:10px;}
+.glance-label{font-size:.85rem;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:8px;}
+.glance-compare{font-size:.78rem;color:var(--muted);line-height:1.6;}
+.glance-compare strong{color:#286DC0;font-weight:600;}
+@media(max-width:800px){
+  .glance-metric{flex-basis:100%;padding:20px 0;border-left:none;border-top:2px solid var(--tan);}
+  .glance-metric:first-child{padding-top:0;border-top:none;}
+}
 
 /* TEAM */
 .team-section{background:var(--navy);padding:64px 40px;}
@@ -144,6 +159,8 @@ tbody td:not(:first-child){color:var(--muted);}
 footer{padding:20px 40px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:.72rem;color:var(--muted);background:var(--cream);}
 .footer-links{display:flex;gap:20px;}
 .footer-links a{color:var(--muted);text-decoration:none;}
+.footer-links a:hover{color:#286DC0;}
+.footer-sep{color:var(--tan);}
 
 
 /* MOUNTAIN FULL BLEED */
@@ -262,6 +279,7 @@ footer{padding:20px 40px;border-top:1px solid var(--border);display:flex;align-i
     <li><a href="#team">Team</a></li>
     <li><a href="#solution">Solution</a></li>
     <li><a href="#testing">Testing</a></li>
+    <li><a href="#impact">Impact</a></li>
     <li><a href="#reflection">Reflection</a></li>
   </ul>
 </nav>
@@ -283,16 +301,18 @@ footer{padding:20px 40px;border-top:1px solid var(--border);display:flex;align-i
 <section class="sec" id="problem">
   <p class="eyebrow reveal">Problem</p>
   <h2 class="h2 reveal">Redesign accounting course for modern business leaders from diverse backgrounds</h2>
-  <p class="lead reveal" style="max-width:640px;">The Yale accounting pre-work is a course that incoming MBA and EMBA students complete before their core accounting classes. It was developed more than a decade ago, so its materials need to be updated to better reflect what MBA students actually need — learning to interpret and use financial information as decision-makers.</p>
 
   <div class="problem-grid reveal">
     <div class="problem-card">
       <h3>Context</h3>
-      <p>The Yale accounting pre-work is a preparatory course completed by incoming MBA and EMBA students before their core accounting coursework. While the course has substantial content, its conceptual framing needs to better reflect how this audience will use accounting in their careers — as business decision-makers who interpret financial information, not produce it.</p>
+      <p>The Yale accounting pre-work is a preparatory course completed by incoming MBA and EMBA students before their core accounting coursework. While the course has substantial content, it was developed more than a decade ago, so its materials need to be updated to better reflect what MBA students actually need.</p>
     </div>
     <div class="problem-card">
       <h3>The Gap</h3>
-      <p>General-purpose AI tools are increasingly available to students but are not designed to support the specific instructional approach of any given course. This project addresses both challenges by redesigning the pre-work around a clearer instructional direction and building a course-integrated AI tutor grounded in learning science principles.</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;margin:0;padding:0;">
+        <li style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);line-height:1.7;"><span style="flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--tan);margin-top:8px;"></span><span>MBA and EMBA students mostly are decision-makers in the company &mdash; they need to learn how to read and interpret financial information to make decisions, not follow the traditional training designed for accountants.</span></li>
+        <li style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);line-height:1.7;"><span style="flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--tan);margin-top:8px;"></span><span>General-purpose AI tools are widely available, but none are designed to follow a specific course &mdash; leaving a gap for support that stays aligned with what students are learning.</span></li>
+      </ul>
     </div>
   </div>
 
@@ -409,19 +429,19 @@ footer{padding:20px 40px;border-top:1px solid var(--border);display:flex;align-i
         <div class="highlights-mini" style="margin-bottom:20px;">
           <div class="highlight-mini">
             <div class="highlight-mini-num">1</div>
-            <div class="highlight-mini-body"><strong>Building the Foundation</strong> &mdash; through five hands-on activities, students discover the boundary of a business, value its things, and arrive at the accounting identity (A &minus; L = Equities) as a conclusion rather than a formula.</div>
+            <div class="highlight-mini-body"><strong>Making Sense of the Repair Work</strong> &mdash; through five hands-on activities, students discover the boundary of a business, value its things, and arrive at the accounting identity (A &minus; L = Equities) as a conclusion rather than a formula.</div>
           </div>
           <div class="highlight-mini">
             <div class="highlight-mini-num">2</div>
-            <div class="highlight-mini-body"><strong>Separating the Entity</strong> &mdash; students formalize the business as its own legal and accounting entity, learning why accounting-entity &ne; legal-entity.</div>
+            <div class="highlight-mini-body"><strong>Choosing a Form for the Work</strong> &mdash; students formalize the business as its own legal and accounting entity, learning why accounting-entity &ne; legal-entity.</div>
           </div>
           <div class="highlight-mini">
             <div class="highlight-mini-num">3</div>
-            <div class="highlight-mini-body"><strong>Connecting the Statements</strong> &mdash; the income statement, depreciation, and cash flows reveal how a season&rsquo;s activity ties together, closing out to what accountants call articulation.</div>
+            <div class="highlight-mini-body"><strong>How the Statements Connect</strong> &mdash; the income statement, depreciation, and cash flows reveal how a season&rsquo;s activity ties together, closing out to what accountants call articulation.</div>
           </div>
           <div class="highlight-mini">
             <div class="highlight-mini-num">4</div>
-            <div class="highlight-mini-body"><strong>Reading Real Statements</strong> &mdash; the same architecture applied to real documents, reading a for-profit and a nonprofit end to end.</div>
+            <div class="highlight-mini-body"><strong>Reading Real Financial Statements</strong> &mdash; the same architecture applied to real documents, reading a for-profit and a nonprofit end to end.</div>
           </div>
           <div class="highlight-mini">
             <div class="highlight-mini-num">5</div>
@@ -432,7 +452,7 @@ footer{padding:20px 40px;border-top:1px solid var(--border);display:flex;align-i
           <div style="font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#286DC0;margin-bottom:10px;">Learning Sciences Principles</div>
           <p style="font-size:.82rem;color:var(--muted);line-height:1.75;margin-bottom:12px;">Three core principles were embedded throughout the redesigned module:</p>
           <ul style="font-size:.82rem;color:var(--muted);line-height:1.8;padding-left:16px;">
-            <li><strong style="color:var(--text);">Immediate Feedback</strong> — real-time hints and AI-driven "why" explanations turn every wrong answer into a learning moment, correcting misconceptions before they compound.</li>
+            <li><strong style="color:var(--text);">Immediate Feedback</strong> — real-time feedback in activities and "why" explanations turn every wrong answer into a learning moment, correcting misconceptions before they build up.</li>
             <li><strong style="color:var(--text);">Scaffolding</strong> — a glossary of essential accounting terms gives all learners the linguistic tools they need, regardless of prior background.</li>
             <li><strong style="color:var(--text);">Self-paced Multimedia</strong> — interactive web activities replace passive video watching, letting students directly manipulate accounting flowcharts to build their own mental models.</li>
           </ul>
@@ -530,30 +550,21 @@ footer{padding:20px 40px;border-top:1px solid var(--border);display:flex;align-i
   <h2 class="h2 reveal">A pilot study to see what actually works</h2>
   <p class="lead reveal" style="max-width:680px;margin-bottom:56px;">We ran a controlled pilot with 31 participants in June 2026 to test the redesigned module and the AI tutor. Participants were mainly CMU students from different backgrounds and levels of prior accounting knowledge, chosen to represent the diverse backgrounds of MBA and EMBA students. Participants were randomly split into two groups &mdash; 15 who used the AI tutor (Danny) and 16 who did not &mdash; and completed a pre-test, the module, a post-test, and a feedback survey.</p>
 
-  <!-- AT A GLANCE STATS -->
-  <div class="stats-section reveal" style="margin-left:-40px;margin-right:-40px;">
-    <div class="stats-inner">
-      <div class="stats-label-col">
-        <div class="stats-eyebrow">At a Glance</div>
-        <div class="stats-title-col">Both groups learned and finished reliably; the tutor group showed the larger improvement.</div>
+  <!-- AT A GLANCE -->
+  <div class="glance reveal">
+    <div class="stats-eyebrow" style="margin-bottom:6px;">At a Glance</div>
+    <p class="glance-sub">Both groups learned and finished reliably; the tutor group showed the larger improvement.</p>
+    <div class="glance-metrics">
+      <div class="glance-metric">
+        <div class="glance-num">+1.88</div>
+        <div class="glance-label">Learning gain on the pre/post knowledge test</div>
+        <div class="glance-compare">AI tutor group, out of 8 &mdash; <strong>vs. +1.13</strong> without the tutor</div>
+        <div class="glance-compare" style="margin-top:6px;font-size:.72rem;color:var(--tan);">Each test has 8 questions (1 point each); the gain is the improvement from pre-test to post-test.</div>
       </div>
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-num">+1.88</div>
-          <div class="stat-desc">Learning gain for the AI tutor group on the pre/post knowledge test (out of 8), vs. +1.13 without the tutor</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">4.67</div>
-          <div class="stat-desc">Average rating of the overall course experience from the tutor group (out of 5), vs. 3.81 without the tutor</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">70%</div>
-          <div class="stat-desc">Of tutor-group students finished with no mistakes, vs. 58% without the tutor</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">3.9</div>
-          <div class="stat-desc">Average mistakes per student in the tutor group, vs. 6.6 without the tutor</div>
-        </div>
+      <div class="glance-metric">
+        <div class="glance-num">4.67</div>
+        <div class="glance-label">Average rating of the overall course experience</div>
+        <div class="glance-compare">AI tutor group, out of 5 &mdash; <strong>vs. 3.81</strong> without the tutor</div>
       </div>
     </div>
   </div>
@@ -566,7 +577,7 @@ footer{padding:20px 40px;border-top:1px solid var(--border);display:flex;align-i
   </div>
 
   <!-- FEATURED QUOTE -->
-  <div class="reveal" style="margin-top:64px;padding-top:56px;border-top:1px solid var(--border);">
+  <div class="reveal" style="margin-top:64px;">
     <figure class="pullquote">
       <span class="pullquote-mark" aria-hidden="true">&ldquo;</span>
       <p>The way this module is set up makes accounting seem less scary. It&rsquo;s kind of like storytelling &mdash; not the usual way to study accounting, but it was really easy to follow along and kept me engaged.</p>
@@ -575,32 +586,58 @@ footer{padding:20px 40px;border-top:1px solid var(--border);display:flex;align-i
   </div>
 </section>
 
-<!-- REFLECTION -->
+<!-- IMPACT -->
+<section class="sec" id="impact">
+  <p class="eyebrow reveal">Impact</p>
+  <h2 class="h2 reveal">A pre-work course that prepares modern business leaders to use accounting, not just pass it</h2>
+  <p class="lead reveal" style="max-width:640px;">Where the original course was built more than a decade ago for a narrower audience, the redesigned pre-work now frames accounting the way today&rsquo;s MBA and EMBA students will actually use it &mdash; as decision-makers who interpret financial information rather than produce it &mdash; and pairs that framing with a course-integrated AI tutor grounded in learning science.</p>
+
+  <div class="problem-grid reveal">
+    <div class="problem-card">
+      <h3>For learners</h3>
+      <p>Instead of passive instructional videos of teaching accounting numbers and equations, the pre-work now introduces every concept through a tangible, story-driven scenario. Learners from any background can follow the reasoning and arrive at core ideas like the accounting identity as a conclusion rather than a formula to memorize.</p>
+    </div>
+    <div class="problem-card">
+      <h3>For teaching</h3>
+      <p>Because every activity and tutor conversation is captured in a shared database, instructors can now see how students actually move through the material &mdash; where they hesitate, what they get wrong, and which concepts they bring to the tutor &mdash; a clear picture of how students are learning. And rather than a one-off deliverable, we hand instructors a working model they can develop further, giving them a foundation to iterate on based on learning data.</p>
+    </div>
+  </div>
+</section>
+
 <section id="reflection" style="padding:80px 40px;">
   <p class="eyebrow reveal">Reflection</p>
-  <h2 class="h2 reveal">What we changed, and where we would go next</h2>
-  <p class="lead reveal" style="max-width:680px;margin-bottom:44px;">The pilot pointed clearly at two fixes, and we made both: we redesigned the interface for a clearer path through each activity, and we moved the AI tutor inline &mdash; embedded alongside the coursework rather than in a separate tab &mdash; so students no longer break their flow to ask a question. The improvements below are where we would take the project with more time and a larger study.</p>
+  <h2 class="h2 reveal">Where we would take the project next</h2>
+  <p class="lead reveal" style="max-width:680px;margin-bottom:44px;">With more time and a larger study, here&rsquo;s where we&rsquo;d take the project further.</p>
 
-  <div class="reveal" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:36px 40px;">
-    <div style="font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#00356B;margin-bottom:18px;">Further Improvements</div>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:16px;margin:0;padding:0;">
-      <li style="display:flex;gap:12px;align-items:flex-start;">
-        <span style="flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--tan);margin-top:8px;"></span>
-        <span style="font-size:.85rem;color:var(--muted);line-height:1.7;"><strong style="color:var(--text);">More practice can deepen understanding.</strong> Adding short worked examples and end-of-module recall questions after each concept &mdash; with explanations of why an answer is right or wrong &mdash; would turn passive steps into active learning.</span>
-      </li>
-      <li style="display:flex;gap:12px;align-items:flex-start;">
-        <span style="flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--tan);margin-top:8px;"></span>
-        <span style="font-size:.85rem;color:var(--muted);line-height:1.7;"><strong style="color:var(--text);">Use AI to generate scenarios matched to each learner.</strong> Rather than a single fixed storyline, the AI tutor could generate alternative scenarios tuned to a learner&rsquo;s own interests and background, making the same accounting concepts land in a context that already feels familiar to them.</span>
-      </li>
-      <li style="display:flex;gap:12px;align-items:flex-start;">
-        <span style="flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--tan);margin-top:8px;"></span>
-        <span style="font-size:.85rem;color:var(--muted);line-height:1.7;"><strong style="color:var(--text);">Validate the tutor with a larger, longer study.</strong> Tutor usage was light in this pilot, so its effect on outcomes is not yet proven. A bigger sample across the more complex later modules &mdash; where the tutor is likely to matter most &mdash; would test that directly.</span>
-      </li>
-    </ul>
+  <div class="reveal" style="margin-top:8px;display:flex;flex-direction:column;gap:32px;">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">More practice can deepen understanding</div>
+      <div class="step-body" style="max-width:760px;">Adding short worked examples and end-of-module practice questions after each concept &mdash; with explanations of why an answer is right or wrong &mdash; would build learners&rsquo; confidence in mastering the content.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">Generate scenarios matched to each learner</div>
+      <div class="step-body" style="max-width:760px;">Rather than a single fixed storyline, the AI tutor could generate alternative scenarios tuned to a learner&rsquo;s own interests and background, making the same accounting concepts land in a context that already feels familiar to them.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">Validate the tutor with a larger study</div>
+      <div class="step-body" style="max-width:760px;">Tutor usage was light in this pilot, so its effect on outcomes is not yet proven. A bigger sample across the more complex later modules &mdash; where the tutor is likely to matter most &mdash; would test that directly.</div>
+    </div>
   </div>
 </section>
 
 
+
+<footer>
+  <div class="footer-links">
+    <a href="http://www.cmu.edu/" target="_blank" rel="noopener">Carnegie Mellon University</a>
+    <span class="footer-sep">&middot;</span>
+    <a href="https://som.yale.edu/" target="_blank" rel="noopener">Yale School of Management</a>
+  </div>
+  <span>Copyright &copy; The Ledger 2026. All Rights Reserved</span>
+</footer>
 
 <script>
 const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.1});
